@@ -319,6 +319,19 @@ pub fn menu_bar(app: &mut SoundApp, ui: &mut egui::Ui) {
                     ui.menu_button(crate::localization::text(&root.label), |ui| {
                         scrolling(ui, |ui| {
                             ui.add_enabled_ui(menu_entries_enabled, |ui| {
+                                if root.path == "Window" {
+                                    // Not on the reference menu list, so it gets its own place at the top. In a
+                                    // browser this is the way in: the browser keeps F5 to F7 for itself.
+                                    let mut steps = app.ui.show_step_sequencer;
+                                    if ui
+                                        .checkbox(&mut steps, crate::localization::text("Step Sequencer"))
+                                        .on_hover_text(crate::localization::text("Beat patterns: click squares to place hits (F6)"))
+                                        .changed()
+                                    {
+                                        let _ = run_ui_command(app, "window.step_sequencer", &json!({}));
+                                    }
+                                    ui.separator();
+                                }
                                 for c in &root.children {
                                     menu_node(app, ui, c, &extra);
                                     if c.path == "File > Open" {
