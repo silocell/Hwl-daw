@@ -28,12 +28,27 @@
       Wrapped.prototype = Orig.prototype;
       window.AudioContext = Wrapped;
       if (window.webkitAudioContext) window.webkitAudioContext = Wrapped;
+      // iPad and iPhone browsers (all WebKit) count only the end of a tap as permission, mute web audio on
+      // silent unless the page says it plays music, and can leave a context 'interrupted' rather than
+      // 'suspended'; a one-sample silent sound inside the tap finishes unlocking the output.
       function resumeAll() {
-        ctxs.forEach(function (c) { if (c.state === 'suspended') { c.resume().catch(function () {}); } });
+        try { if (navigator.audioSession) { navigator.audioSession.type = 'playback'; } } catch (e) {}
+        ctxs.forEach(function (c) {
+          if (c.state !== 'running' && c.state !== 'closed') {
+            c.resume().catch(function () {});
+            try {
+              var src = c.createBufferSource();
+              src.buffer = c.createBuffer(1, 1, c.sampleRate);
+              src.connect(c.destination);
+              src.start(0);
+            } catch (e) {}
+          }
+        });
       }
-      ['pointerdown', 'mousedown', 'touchstart', 'keydown'].forEach(function (ev) {
+      ['pointerdown', 'pointerup', 'mousedown', 'mouseup', 'touchstart', 'touchend', 'click', 'keydown'].forEach(function (ev) {
         window.addEventListener(ev, resumeAll, { capture: true });
       });
+      document.addEventListener('visibilitychange', function () { if (!document.hidden) { resumeAll(); } });
     })();
   </script>
   <div id="soundcraft_loading">Loading SK Studio&hellip;</div>
