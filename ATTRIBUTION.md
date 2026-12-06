@@ -75,4 +75,4 @@ here. The subset uses default_fonts; the parent face uses monochrome_emoji_fonts
 
 | Path | Author | Source | License |
 |---|---|---|---|
-| `assets/app-icon/studio/` | Chausima Design (HWL Systems) | original SVG drawn for Studio: a hare thumping out a beat, engraved in ink on a red-orange tile | MIT OR Apache-2.0 |
+| `assets/app-icon/studio/` | Chausima Design (HWL Systems) | original SVG drawn from scratch for Studio: an engraved head-and-shoulders hare (ink, paper and a red-orange field, the app-icon framing of SoundCraft's nightingale), three beat arcs from a thump below; no source image traced or copied | MIT OR Apache-2.0 |
