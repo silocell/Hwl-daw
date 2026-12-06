@@ -21,10 +21,13 @@ jobs:
       - uses: Swatinem/rust-cache@v2
       - uses: jetli/trunk-action@v0.5.0
         with:
-          version: latest
+          version: v0.21.14
       - name: Build
         working-directory: apps/soundcraft-web
-        run: trunk build --release
+        run: |
+          mkdir -p ../../dist/web
+          trunk --version
+          trunk build --release
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
