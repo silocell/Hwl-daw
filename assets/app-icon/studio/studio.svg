@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <!-- Studio (Chausima Design): a hare thumping out a beat, engraved in ink on a red-orange tile.
+       Original artwork for Chausima Design, MIT OR Apache-2.0. -->
+  <defs>
+    <clipPath id="tile"><rect x="72" y="72" width="880" height="880" rx="200"/></clipPath>
+  </defs>
+  <rect x="72" y="72" width="880" height="880" rx="200" fill="#E2462F"/>
+  <g clip-path="url(#tile)" stroke="#16130F" stroke-linecap="round" stroke-linejoin="round">
+
+    <!-- far ear -->
+    <path d="M598 452 C 612 330, 660 205, 742 120 C 770 92, 800 104, 794 146 C 780 250, 724 366, 650 470 Z"
+          fill="#EFE7D6" stroke-width="16"/>
+    <path d="M640 430 C 670 330, 712 236, 760 160" fill="none" stroke-width="9"/>
+    <path d="M742 120 C 770 92, 800 104, 794 146 C 790 176, 782 200, 772 222 C 752 206, 734 190, 716 152 C 724 140, 732 130, 742 120 Z" fill="#16130F" stroke-width="10"/>
+
+    <!-- back foot, mid-thump -->
+    <path d="M520 846 C 460 826, 360 818, 290 826 C 256 830, 252 862, 284 868 C 370 884, 470 886, 530 874 Z"
+          fill="#EFE7D6" stroke-width="16"/>
+    <path d="M318 836 l -6 22 M 356 834 l -6 24 M 394 834 l -4 26 M 432 836 l -2 26" fill="none" stroke-width="7"/>
+    <!-- the beat: the ground shakes where the foot comes down -->
+    <g fill="none" stroke="#EFE7D6" stroke-width="18">
+      <path d="M238 806 C 220 828, 220 868, 238 890"/>
+      <path d="M190 780 C 162 820, 162 876, 190 916"/>
+    </g>
+    <!-- body -->
+    <path d="M470 700 C 470 600, 560 520, 690 520 C 850 520, 960 640, 980 800 L 990 1010 L 380 1010
+             C 380 900, 420 800, 470 700 Z" fill="#EFE7D6" stroke-width="18"/>
+
+    <path d="M640 640 C 560 660, 500 740, 500 846" fill="none" stroke-width="12"/>
+    <!-- body fur: engraved hatching along the back and haunch -->
+    <g fill="none" stroke-width="8">
+      <path d="M700 560 C 760 566, 820 590, 862 628"/>
+      <path d="M690 600 C 752 606, 812 632, 850 670"/>
+      <path d="M740 660 C 790 672, 832 702, 860 742"/>
+      <path d="M760 720 C 806 738, 840 772, 860 818"/>
+      <path d="M780 790 C 818 812, 842 848, 852 892"/>
+      <path d="M560 760 C 548 800, 544 846, 552 890"/>
+      <path d="M600 760 C 590 806, 590 850, 600 896"/>
+    </g>
+    <g fill="none" stroke-width="6">
+      <path d="M725 640 q 11 10 20 10"/>
+      <path d="M739 649 q 11 11 19 12"/>
+      <path d="M754 629 q 11 11 18 13"/>
+      <path d="M759 619 q 11 11 18 13"/>
+      <path d="M768 628 q 10 11 17 15"/>
+      <path d="M768 658 q 10 12 16 16"/>
+      <path d="M812 615 q 9 12 14 17"/>
+      <path d="M791 659 q 9 13 14 18"/>
+      <path d="M844 626 q 8 13 12 19"/>
+      <path d="M824 667 q 8 13 11 20"/>
+      <path d="M816 699 q 7 14 8 21"/>
+      <path d="M836 693 q 7 14 7 21"/>
+      <path d="M824 700 q 7 14 8 21"/>
+      <path d="M878 679 q 6 14 6 22"/>
+      <path d="M868 697 q 6 14 5 22"/>
+      <path d="M863 724 q 5 14 2 22"/>
+      <path d="M844 742 q 4 14 1 22"/>
+      <path d="M855 739 q 4 14 1 22"/>
+      <path d="M879 755 q 3 14 -2 22"/>
+      <path d="M892 757 q 3 14 -2 22"/>
+      <path d="M872 775 q 2 14 -4 22"/>
+      <path d="M906 791 q 2 14 -6 22"/>
+      <path d="M896 792 q 2 14 -6 21"/>
+      <path d="M920 811 q 1 14 -8 21"/>
+      <path d="M871 823 q 0 14 -10 20"/>
+      <path d="M855 836 q -0 13 -12 19"/>
+      <path d="M795 531 q 11 11 18 14"/>
+      <path d="M802 551 q 10 12 17 15"/>
+      <path d="M823 548 q 10 12 16 16"/>
+      <path d="M857 575 q 9 13 13 18"/>
+      <path d="M866 601 q 8 13 12 19"/>
+      <path d="M889 599 q 8 13 10 20"/>
+      <path d="M895 617 q 7 14 9 20"/>
+      <path d="M937 621 q 7 14 7 21"/>
+      <path d="M930 640 q 6 14 6 22"/>
+      <path d="M937 647 q 6 14 5 22"/>
+      <path d="M972 673 q 5 14 2 22"/>
+      <path d="M942 714 q 4 14 0 22"/>
+      <path d="M967 715 q 4 14 -0 22"/>
+      <path d="M958 728 q 4 14 -1 22"/>
+      <path d="M943 756 q 3 14 -3 22"/>
+      <path d="M984 768 q 2 14 -5 22"/>
+      <path d="M955 793 q 2 14 -7 21"/>
+      <path d="M991 822 q 1 14 -9 21"/>
+    </g>
+    <g fill="#16130F" stroke="none">
+      <path d="M880 700 l 26 -6 l -18 22 z"/><path d="M900 760 l 26 -4 l -20 20 z"/>
+      <path d="M906 830 l 26 0 l -22 18 z"/><path d="M870 640 l 24 -10 l -14 24 z"/>
+    </g>
+
+    <!-- head -->
+    <path d="M300 520 C 300 440, 380 392, 470 392 C 580 392, 660 450, 668 540 C 676 640, 600 712, 500 716
+             C 430 718, 380 690, 340 650 C 300 640, 252 628, 236 600 C 224 578, 240 556, 268 548 C 284 540, 296 532, 300 520 Z"
+          fill="#EFE7D6" stroke-width="18"/>
+
+    <!-- near ear -->
+    <path d="M488 420 C 470 300, 488 170, 548 84 C 568 56, 602 62, 602 100 C 604 210, 590 320, 556 424 Z"
+          fill="#EFE7D6" stroke-width="18"/>
+    <path d="M548 84 C 568 56, 602 62, 602 100 C 602 124, 600 150, 598 172 C 572 170, 548 162, 524 150 C 530 126, 538 104, 548 84 Z" fill="#16130F" stroke-width="10"/>
+    <path d="M520 400 C 510 300, 522 200, 566 120" fill="none" stroke-width="10"/>
+    <path d="M540 380 C 538 300, 550 220, 580 150" fill="none" stroke-width="6"/>
+
+    <!-- cheek and jaw fur -->
+    <g fill="none" stroke-width="8">
+      <path d="M540 600 C 576 620, 610 616, 636 590"/>
+      <path d="M520 640 C 560 664, 604 660, 640 628"/>
+      <path d="M470 676 C 512 694, 560 694, 600 676"/>
+      <path d="M600 470 C 624 490, 640 516, 646 548"/>
+    </g>
+    <g fill="#16130F" stroke="none">
+      <path d="M418 444 l 22 -12 l -8 24 z"/><path d="M456 428 l 24 -8 l -12 22 z"/><path d="M380 470 l 20 -14 l -4 24 z"/>
+    </g>
+
+    <!-- eye -->
+    <circle cx="430" cy="512" r="40" fill="#16130F" stroke="none"/>
+    <circle cx="430" cy="512" r="30" fill="#C9822E" stroke="none"/>
+    <circle cx="434" cy="514" r="19" fill="#16130F" stroke="none"/>
+    <circle cx="424" cy="503" r="8" fill="#FFFFFF" stroke="none"/>
+    <path d="M384 486 C 404 462, 448 458, 474 478" fill="none" stroke-width="9"/>
+
+    <!-- nose, mouth, whiskers -->
+    <path d="M240 576 C 252 566, 270 568, 274 582 C 266 594, 248 594, 240 576 Z" fill="#16130F" stroke-width="4"/>
+    <path d="M262 594 C 268 616, 282 626, 302 624" fill="none" stroke-width="7"/>
+    <g fill="none" stroke-width="5">
+      <path d="M300 590 C 240 580, 180 584, 120 600"/>
+      <path d="M302 604 C 244 610, 186 624, 132 646"/>
+      <path d="M296 576 C 244 560, 192 552, 140 556"/>
+    </g>
+  </g>
+</svg>
