@@ -1664,6 +1664,18 @@ fn menu_translate(source: &str) -> Option<&'static str> {
         "{name} loaded into the sampler" => "{name} carregado no sampler",
         "SoundCraft Preferences" => "Preferências do SoundCraft",
         "SK Studio" => "SK Studio",
+        "SK Studio hit an internal error (see the log). Your changes were autosaved: save them, then restart SK Studio." => {
+            "O SK Studio encontrou um erro interno (veja o registro). Suas alterações foram salvas automaticamente: salve-as e reinicie o SK Studio."
+        }
+        "About SK Studio" => "Sobre o SK Studio",
+        "© 2026 Chausima Systems, a subsidiary of HWL Systems. All rights reserved." => {
+            "© 2026 Chausima Systems, uma subsidiária da HWL Systems. Todos os direitos reservados."
+        }
+        "Notices" => "Avisos",
+        "SK Studio is built on SoundCraft, used under the MIT licence:" => "O SK Studio é feito a partir do SoundCraft, usado sob a licença MIT:",
+        "SK Studio hit an internal error (see the log). Restart SK Studio to be safe." => {
+            "O SK Studio encontrou um erro interno (veja o registro). Reinicie o SK Studio por segurança."
+        }
         "SK Studio Preferences" => "Preferências do SK Studio",
         "Step Sequencer" => "Sequenciador de passos",
         "Beat patterns: click squares to place hits (F6)" => "Padrões de batida: clique nos quadrados para colocar batidas (F6)",

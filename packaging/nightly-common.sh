@@ -72,7 +72,7 @@ nightly_refuse_signing_env() {
 
 nightly_copy_notices() {
   local destination="$1" required
-  for required in README.md LICENSE-MIT LICENSE-APACHE NOTICE ATTRIBUTION.md; do
+  for required in README.md LICENSE-MIT NOTICE ATTRIBUTION.md; do
     [[ -f "$ROOT/$required" && ! -L "$ROOT/$required" ]] || nightly_die "missing regular app notice: $required"
   done
   copy_docs "$destination"

@@ -528,6 +528,18 @@ pub(super) fn translate(source: &str) -> Option<&'static str> {
         "SoundCraft failed to start: {}" => "SoundCraft no ha podido iniciarse: {}",
         "SoundCraft Preferences" => "Preferencias de SoundCraft",
         "SK Studio" => "SK Studio",
+        "SK Studio hit an internal error (see the log). Your changes were autosaved: save them, then restart SK Studio." => {
+            "SK Studio tuvo un error interno (consulta el registro). Tus cambios se guardaron automáticamente: guárdalos y reinicia SK Studio."
+        }
+        "About SK Studio" => "Acerca de SK Studio",
+        "© 2026 Chausima Systems, a subsidiary of HWL Systems. All rights reserved." => {
+            "© 2026 Chausima Systems, filial de HWL Systems. Todos los derechos reservados."
+        }
+        "Notices" => "Avisos",
+        "SK Studio is built on SoundCraft, used under the MIT licence:" => "SK Studio está hecho a partir de SoundCraft, usado bajo la licencia MIT:",
+        "SK Studio hit an internal error (see the log). Restart SK Studio to be safe." => {
+            "SK Studio tuvo un error interno (consulta el registro). Reinicia SK Studio por seguridad."
+        }
         "SK Studio Preferences" => "Preferencias de SK Studio",
         "Step Sequencer" => "Secuenciador de pasos",
         "Beat patterns: click squares to place hits (F6)" => "Patrones de ritmo: haz clic en los cuadros para colocar golpes (F6)",

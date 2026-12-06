@@ -7,15 +7,15 @@ pub(super) fn about(app: &mut SoundApp, ctx: &egui::Context) {
         return;
     }
     let tab_id = egui::Id::unique("about_tab");
-    egui::Window::new(crate::localization::text("About SoundCraft"))
-        .id(egui::Id::unique("About SoundCraft"))
+    egui::Window::new(crate::localization::text("About SK Studio"))
+        .id(egui::Id::unique("About SK Studio"))
         .open(&mut open)
         .default_size(vec2(820.0, 420.0))
         .collapsible(false)
         .show(ctx, |ui| {
             let mut tab = ui.data_mut(|d| d.get_temp::<u8>(tab_id)).unwrap_or(0);
             ui.horizontal(|ui| {
-                for (i, l) in (0u8..).zip(["About", "Contributors", "Models"]) {
+                for (i, l) in (0u8..).zip(["About", "Notices"]) {
                     if ui.selectable_label(tab == i, crate::localization::text(l)).clicked() {
                         tab = i;
                     }
@@ -24,24 +24,26 @@ pub(super) fn about(app: &mut SoundApp, ctx: &egui::Context) {
             ui.data_mut(|d| d.insert_temp(tab_id, tab));
             ui.separator();
             match tab {
-                1 => crate::credits::contributors_ui(ui),
-                2 => crate::credits::models_ui(ui),
+                1 => notices(ui),
                 _ => {
                     let channel = crate::os_window::name_for(crate::os_window::identity());
                     ui.label(egui::RichText::new(channel).font(bold(22.0)));
                     ui.label(crate::localized_format!("Version {}", crate::build_version()));
-                    if crate::os_window::identity() == crate::os_window::LaunchIdentity::NightlyV1 {
-                        ui.label(crate::localization::text("Updated by ArtCraft Launcher."));
-                        ui.hyperlink_to(crate::localization::text("Report a problem"), "https://github.com/storytold/soundcraft/issues");
-                    }
-                    ui.label(crate::localization::text("An open-source digital audio workstation from the ArtCraft team."));
-                    ui.label(crate::localization::text("Dual-licensed MIT OR Apache-2.0. Made with Rust and egui."));
-                    ui.hyperlink_to("getartcraft.com/apps/soundcraft", "https://getartcraft.com/apps/soundcraft");
-                    ui.hyperlink_to(crate::localization::text("Join us on Discord"), "https://discord.gg/artcraft");
+                    ui.label(crate::localization::text("© 2026 Chausima Systems, a subsidiary of HWL Systems. All rights reserved."));
+                    ui.hyperlink_to("design.chausima.com", "https://design.chausima.com/");
                 }
             }
         });
     app.ui.show_about = open;
+}
+
+/// The one notice the MIT licence requires every copy to carry: SK Studio is built on SoundCraft.
+fn notices(ui: &mut egui::Ui) {
+    ui.label(crate::localization::text("SK Studio is built on SoundCraft, used under the MIT licence:"));
+    ui.add_space(6.0);
+    egui::ScrollArea::vertical().max_height(300.0).show(ui, |ui| {
+        ui.label(egui::RichText::new(include_str!("../../../../LICENSE-MIT")).font(mono(11.0)));
+    });
 }
 
 pub(super) fn session_info(app: &mut SoundApp, ctx: &egui::Context) {
