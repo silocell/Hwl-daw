@@ -59,7 +59,14 @@ fn default_layouts_put_the_side_lists_in_full_height_dock_columns() {
     );
     for workspace in [&edit, &mix] {
         let floating: Vec<_> = workspace.layout().floating.iter().map(|window| (window.panels().copied().collect::<Vec<_>>(), window.rect)).collect();
-        assert_eq!(floating, [(vec![Panel::Memory], rect(160.0, 120.0, 480.0, 280.0)), (vec![Panel::History], rect(680.0, 120.0, 260.0, 300.0))]);
+        assert_eq!(
+            floating,
+            [
+                (vec![Panel::Memory], rect(160.0, 120.0, 480.0, 280.0)),
+                (vec![Panel::History], rect(680.0, 120.0, 260.0, 300.0)),
+                (vec![Panel::Steps], rect(120.0, 160.0, 740.0, 300.0)),
+            ]
+        );
         assert!(workspace.hidden().is_empty());
     }
     docking::validate(&edit).unwrap();
