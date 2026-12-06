@@ -109,6 +109,9 @@ pub struct UiState {
     pub show_clip_list: bool,
     pub show_transport: bool,
     pub show_memory_locations: bool,
+    /// Window › Step Sequencer.
+    #[serde(default)]
+    pub show_step_sequencer: bool,
     pub show_big_counter: bool,
     pub show_undo_history: bool,
     pub show_session_info: bool,
@@ -199,6 +202,7 @@ impl Default for UiState {
             show_clip_list: true,
             show_transport: false,
             show_memory_locations: false,
+            show_step_sequencer: false,
             show_big_counter: false,
             show_undo_history: false,
             show_session_info: false,

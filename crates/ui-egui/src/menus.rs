@@ -20,6 +20,11 @@ pub const UI_COMMANDS: &[(&str, &str, &str, Option<&str>)] = &[
     ("window.transport", "Transport", "Window > Transport", Some("Cmd+1")),
     ("window.big_counter", "Big Counter", "Window > Big Counter", Some("Cmd+3")),
     ("window.memory_locations", "Memory Locations", "Window > Memory Locations", Some("Cmd+5")),
+    ("window.step_sequencer", "Step Sequencer", "Window > Step Sequencer", Some("F6")),
+    // Beat-making keys, the way pattern-based music apps lay them out: F5 song, F6 steps, F7 piano roll, F9 mixer.
+    ("view.beat_song", "Song", "", Some("F5")),
+    ("view.beat_piano_roll", "Piano Roll", "", Some("F7")),
+    ("view.beat_mixer", "Mixer", "", Some("F9")),
     ("window.undo_history", "Undo History", "Window > Undo History", None),
     ("window.clip_list", "Clip List", "Window > Clip List", None),
     ("window.track_list", "Track List", "View > Other Displays > Track List", None),
@@ -707,6 +712,20 @@ pub fn run_ui_command(app: &mut SoundApp, id: &str, p: &Value) -> Option<Result<
             app.ui.window = MainWindow::Edit;
             json!({"window": "edit"})
         }
+        "view.beat_song" => {
+            app.ui.window = MainWindow::Edit;
+            json!({"window": "edit"})
+        }
+        "view.beat_piano_roll" => {
+            app.ui.window = MainWindow::Edit;
+            app.ui.show_midi_editor = true;
+            json!({"midi_editor": true})
+        }
+        "view.beat_mixer" => {
+            app.ui.window = MainWindow::Mix;
+            app.focus_mix = app.ui.mix_separate;
+            json!({"window": "mix"})
+        }
         "window.toggle_mix_edit" => {
             if app.ui.mix_separate {
                 // Both are on screen: bring the Mix window forward instead.
@@ -719,6 +738,7 @@ pub fn run_ui_command(app: &mut SoundApp, id: &str, p: &Value) -> Option<Result<
         "window.transport" => toggle(&mut app.ui.show_transport),
         "window.big_counter" => toggle(&mut app.ui.show_big_counter),
         "window.memory_locations" => toggle(&mut app.ui.show_memory_locations),
+        "window.step_sequencer" => toggle(&mut app.ui.show_step_sequencer),
         "window.undo_history" => toggle(&mut app.ui.show_undo_history),
         "window.clip_list" | "window.clip_list_view" => toggle(&mut app.ui.show_clip_list),
         "window.track_list" => toggle(&mut app.ui.show_tracks_list),

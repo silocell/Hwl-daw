@@ -11,6 +11,7 @@ mod clips;
 mod history;
 mod memory;
 mod plugins;
+mod steps;
 mod tracks;
 mod transport;
 
@@ -19,6 +20,7 @@ pub use clips::clip_list;
 pub(crate) use history::undo_history;
 pub(crate) use memory::memory_locations;
 use plugins::plugin_windows;
+pub(crate) use steps::step_sequencer;
 pub use tracks::tracks_and_groups;
 use transport::{big_counter, transport_window};
 
