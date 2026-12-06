@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 /// Portable mode (#268): this file beside the executable keeps settings, autosaves, presets and
 /// logs in [`PORTABLE_DATA_DIR`] next to it instead of the user profile.
 pub const PORTABLE_MARKER: &str = "portable.txt";
-pub const PORTABLE_DATA_DIR: &str = "HWLDAWData";
+pub const PORTABLE_DATA_DIR: &str = "SKStudioData";
 /// The variable that overrides the settings folder.
 pub const CONFIG_DIR_VAR: &str = "SOUNDCRAFT_CONFIG_DIR";
 
@@ -59,10 +59,10 @@ pub fn config_dir_with(platform: Platform, env: impl Fn(&str) -> Option<OsString
         }
     }
     match platform {
-        Platform::Mac => env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/HWL DAW")),
-        Platform::Windows => env("APPDATA").map(|a| PathBuf::from(a).join("HWL DAW")),
+        Platform::Mac => env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/SK Studio")),
+        Platform::Windows => env("APPDATA").map(|a| PathBuf::from(a).join("SK Studio")),
         Platform::Other => {
-            env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("hwl-daw"))
+            env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("sk-studio"))
         }
     }
 }

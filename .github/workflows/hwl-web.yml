@@ -1,6 +1,6 @@
-# HWL DAW in the browser: builds apps/soundcraft-web with trunk and publishes it as a test release
+# SK Studio in the browser: builds apps/soundcraft-web with trunk and publishes it as a test release
 # (hwl-daw-web-web-N.zip), which Chausima Design's installer (chausima-mail server/design/fetch.py) picks up.
-name: HWL DAW web build
+name: SK Studio web build
 on:
   push:
     branches: [main]
@@ -33,7 +33,7 @@ jobs:
           tag="web-${{ github.run_number }}"
           (cd dist/web && zip -qr "$GITHUB_WORKSPACE/hwl-daw-web-${tag}.zip" .)
           gh release create "$tag" "hwl-daw-web-${tag}.zip" --prerelease --target "$GITHUB_SHA" \
-            --title "HWL DAW web build ${{ github.run_number }}" --notes "Browser build of ${GITHUB_SHA}."
+            --title "SK Studio web build ${{ github.run_number }}" --notes "Browser build of ${GITHUB_SHA}."
           # keep the newest five
           gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^web-' | sort -t- -k2 -n -r | tail -n +6 |
             while read -r old; do gh release delete "$old" --yes --cleanup-tag || true; done

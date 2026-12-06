@@ -234,13 +234,13 @@ fn app_icon() -> Option<egui::IconData> {
     let png: &[u8] = if nightly {
         include_bytes!("../../../assets/app-icon/soundcraft-nightly-macos-512.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hwl-daw/hwl-daw-macos-512.png")
+        include_bytes!("../../../assets/app-icon/sk-studio/sk-studio-macos-512.png")
     };
     #[cfg(not(target_os = "macos"))]
     let png: &[u8] = if nightly {
         include_bytes!("../../../assets/app-icon/hicolor/256x256/apps/ai.storyteller.soundcraft-nightly.png")
     } else {
-        include_bytes!("../../../assets/app-icon/hwl-daw/hwl-daw-256.png")
+        include_bytes!("../../../assets/app-icon/sk-studio/sk-studio-256.png")
     };
     eframe::icon_data::from_png_bytes(png).map_err(|e| log::warn!("app icon: {e}")).ok()
 }
@@ -276,7 +276,7 @@ fn report_launch_profile_error(error: &str) {
         }
         #[cfg(any(windows, target_os = "linux", target_os = "macos"))]
         let _ = rfd::MessageDialog::new()
-            .set_title("HWL DAW Nightly")
+            .set_title("SK Studio Nightly")
             .set_description(error)
             .set_level(rfd::MessageLevel::Error)
             .set_buttons(rfd::MessageButtons::Ok)

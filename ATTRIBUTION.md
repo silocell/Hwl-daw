@@ -71,8 +71,8 @@ here. The subset uses default_fonts; the parent face uses monochrome_emoji_fonts
 | `assets/app-icon/soundcraft-nightly.ico` | SoundCraft contributors | original, rendered from `icon.svg` with the Nightly badge | MIT OR Apache-2.0 |
 | `docs/images/` | SoundCraft contributors | screenshots of SoundCraft rendered from the synthesised demo session | MIT OR Apache-2.0 |
 
-## HWL DAW (Chausima Design)
+## SK Studio (Chausima Design)
 
 | Path | Author | Source | License |
 |---|---|---|---|
-| `assets/app-icon/hwl-daw/` | Chausima Design (HWL Systems) | original SVG drawn from scratch for HWL DAW: an engraved head-and-shoulders hare (ink, paper and a red-orange field, the app-icon framing of SoundCraft's nightingale), three beat arcs from a thump below; no source image traced or copied | MIT OR Apache-2.0 |
+| `assets/app-icon/sk-studio/` | Chausima Design (HWL Systems) | original SVG drawn from scratch for SK Studio: two engraved blueberries with a leaf (ink, paper, blueberry blues on a red-orange field, the app-icon framing of SoundCraft's nightingale), three beat arcs; no source image traced or copied | MIT OR Apache-2.0 |

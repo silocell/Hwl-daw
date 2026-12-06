@@ -242,7 +242,7 @@ impl<B: Backend> Tools for SoundcraftTools<B> {
 
 impl<B: Backend> Server<B> {
     pub fn new(backend: B) -> Self {
-        let info = Info { name: "soundcraft", title: "HWL DAW", version: env!("CARGO_PKG_VERSION"), max_line: MAX_LINE_BYTES };
+        let info = Info { name: "soundcraft", title: "SK Studio", version: env!("CARGO_PKG_VERSION"), max_line: MAX_LINE_BYTES };
         let options = Options { website_url: None, tool_errors_as_results: true, strict_request_ids: false };
         Self { inner: craft_mcp_server::Server::new(info, SoundcraftTools { backend }).with_options(options) }
     }

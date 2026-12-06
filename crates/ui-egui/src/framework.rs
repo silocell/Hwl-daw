@@ -64,8 +64,8 @@ pub fn install_headless(ctx: &egui::Context) {
 /// Who SoundCraft is to the framework's dialogs (the update dialogs show its name and icon).
 pub(crate) fn host() -> Arc<Host> {
     Arc::new(
-        Host::builder(AppInfo { id: "hwl-daw", name: "HWL DAW", version: env!("CARGO_PKG_VERSION") })
-            .icon_png(include_bytes!("../../../assets/app-icon/hwl-daw/hwl-daw-128.png"))
+        Host::builder(AppInfo { id: "sk-studio", name: "SK Studio", version: env!("CARGO_PKG_VERSION") })
+            .icon_png(include_bytes!("../../../assets/app-icon/sk-studio/sk-studio-128.png"))
             .build(),
     )
 }

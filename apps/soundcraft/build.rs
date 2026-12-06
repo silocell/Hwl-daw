@@ -29,7 +29,7 @@ fn main() {
             std::process::exit(1);
         }
     };
-    println!("cargo:rerun-if-changed=../../assets/app-icon/hwl-daw/hwl-daw.ico");
+    println!("cargo:rerun-if-changed=../../assets/app-icon/sk-studio/sk-studio.ico");
     println!("cargo:rerun-if-changed=../../assets/app-icon/soundcraft-nightly.ico");
     println!("cargo:rerun-if-env-changed=SOUNDCRAFT_REQUIRE_WINRES");
     println!("cargo:rerun-if-env-changed=SOUNDCRAFT_VERSION");
@@ -55,8 +55,8 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "HWL DAW Nightly" } else { "HWL DAW" })
-        .set("FileDescription", if nightly { "HWL DAW Nightly digital audio workstation" } else { "HWL DAW digital audio workstation" })
+        .set("ProductName", if nightly { "SK Studio Nightly" } else { "SK Studio" })
+        .set("FileDescription", if nightly { "SK Studio Nightly digital audio workstation" } else { "SK Studio digital audio workstation" })
         .set("CompanyName", "Learning Machines LLC")
         .set("LegalCopyright", "Copyright (c) the SoundCraft authors. MIT OR Apache-2.0.")
         .set("OriginalFilename", "soundcraft.exe")
