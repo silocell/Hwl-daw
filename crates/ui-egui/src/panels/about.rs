@@ -1,38 +1,24 @@
 use super::{SoundApp, bold, mono, vec2};
 
-/// About window tabs for version information, contributors and models.
+/// About window: name, version, owner, and the required notice folded away.
 pub(super) fn about(app: &mut SoundApp, ctx: &egui::Context) {
     let mut open = app.ui.show_about;
     if !open {
         return;
     }
-    let tab_id = egui::Id::unique("about_tab");
     egui::Window::new(crate::localization::text("About SK Studio"))
         .id(egui::Id::unique("About SK Studio"))
         .open(&mut open)
         .default_size(vec2(820.0, 420.0))
         .collapsible(false)
         .show(ctx, |ui| {
-            let mut tab = ui.data_mut(|d| d.get_temp::<u8>(tab_id)).unwrap_or(0);
-            ui.horizontal(|ui| {
-                for (i, l) in (0u8..).zip(["About", "Notices"]) {
-                    if ui.selectable_label(tab == i, crate::localization::text(l)).clicked() {
-                        tab = i;
-                    }
-                }
-            });
-            ui.data_mut(|d| d.insert_temp(tab_id, tab));
-            ui.separator();
-            match tab {
-                1 => notices(ui),
-                _ => {
-                    let channel = crate::os_window::name_for(crate::os_window::identity());
-                    ui.label(egui::RichText::new(channel).font(bold(22.0)));
-                    ui.label(crate::localized_format!("Version {}", crate::build_version()));
-                    ui.label(crate::localization::text("© 2026 Chausima Systems, a subsidiary of HWL Systems. All rights reserved."));
-                    ui.hyperlink_to("design.chausima.com", "https://design.chausima.com/");
-                }
-            }
+            let channel = crate::os_window::name_for(crate::os_window::identity());
+            ui.label(egui::RichText::new(channel).font(bold(22.0)));
+            ui.label(crate::localized_format!("Version {}", crate::build_version()));
+            ui.label(crate::localization::text("© 2026 Chausima Systems, a subsidiary of HWL Systems. All rights reserved."));
+            ui.hyperlink_to("design.chausima.com", "https://design.chausima.com/");
+            ui.add_space(12.0);
+            egui::CollapsingHeader::new(crate::localization::text("Notices")).default_open(false).show(ui, notices);
         });
     app.ui.show_about = open;
 }
