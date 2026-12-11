@@ -1,0 +1,146 @@
+# SK Studio as downloadable apps: builds the desktop app (apps/soundcraft, shown as "SK Studio") for
+# Windows, Mac (Apple silicon) and Linux, and publishes them as a GitHub release with fixed file names, so
+# chausima.com/studio can link to  releases/latest/download/<name>  and always get the newest build.
+# Not signed: Windows shows a SmartScreen warning ("More info" > "Run anyway") and a Mac needs right-click > Open
+# the first time. The upstream release workflows only run in SoundCraft's own repository, so this is ours.
+name: SK Studio desktop apps
+on:
+  push:
+    branches: [main]
+    paths: ["apps/**", "crates/**", "assets/**", "Cargo.toml", "Cargo.lock", ".github/workflows/sk-studio-desktop.yml"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sk-studio-desktop
+  cancel-in-progress: true
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: SK-Studio-Windows-x64.zip
+          - os: macos-14
+            name: SK-Studio-Mac.zip
+          - os: ubuntu-22.04
+            name: SK-Studio-Linux-x64.tar.gz
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+        with:
+          key: sk-studio-desktop
+      - name: Linux libraries
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q pkg-config libxkbcommon-dev libwayland-dev libx11-dev libxcb1-dev libxcursor-dev \
+            libxrandr-dev libxi-dev libfontconfig1-dev libfreetype-dev libgl1-mesa-dev libasound2-dev
+      - name: Build
+        shell: bash
+        env:
+          SOUNDCRAFT_BUILD_CHANNEL: stable
+        run: cargo build --release --locked -p soundcraft
+      - name: Package (Windows)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          mkdir -p "pkg/SK Studio"
+          cp target/release/soundcraft.exe "pkg/SK Studio/SK Studio.exe"
+          cp LICENSE-MIT NOTICE ATTRIBUTION.md "pkg/SK Studio/"
+          cd pkg && 7z a -tzip "../${{ matrix.name }}" "SK Studio" >/dev/null
+      - name: Package (Mac)
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          app="pkg/SK Studio.app"; mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+          cp target/release/soundcraft "$app/Contents/MacOS/SK Studio"
+          # the app icon from the 1024 px picture
+          set=pkg/icon.iconset; mkdir -p $set
+          for s in 16 32 128 256 512; do
+            sips -z $s $s assets/app-icon/sk-studio/sk-studio-1024.png --out $set/icon_${s}x${s}.png >/dev/null
+            d=$((s*2)); sips -z $d $d assets/app-icon/sk-studio/sk-studio-1024.png --out $set/icon_${s}x${s}@2x.png >/dev/null
+          done
+          iconutil -c icns $set -o "$app/Contents/Resources/SKStudio.icns"
+          ver=$(grep -m1 '^version' Cargo.toml | cut -d'"' -f2)
+          cat > "$app/Contents/Info.plist" <<PLIST
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0"><dict>
+            <key>CFBundleName</key><string>SK Studio</string>
+            <key>CFBundleDisplayName</key><string>SK Studio</string>
+            <key>CFBundleIdentifier</key><string>com.chausima.skstudio</string>
+            <key>CFBundleExecutable</key><string>SK Studio</string>
+            <key>CFBundleIconFile</key><string>SKStudio</string>
+            <key>CFBundlePackageType</key><string>APPL</string>
+            <key>CFBundleShortVersionString</key><string>${ver}</string>
+            <key>CFBundleVersion</key><string>${{ github.run_number }}</string>
+            <key>LSMinimumSystemVersion</key><string>12.0</string>
+            <key>NSHighResolutionCapable</key><true/>
+            <key>NSMicrophoneUsageDescription</key><string>SK Studio records from your microphone when you press Record.</string>
+          </dict></plist>
+          PLIST
+          sed -i '' 's/^          //' "$app/Contents/Info.plist"
+          codesign --force --deep -s - "$app"   # ad-hoc signature, so Apple silicon will open it
+          cp LICENSE-MIT NOTICE ATTRIBUTION.md pkg/
+          cd pkg && ditto -c -k --sequesterRsrc --keepParent "SK Studio.app" "../${{ matrix.name }}" && zip -q "../${{ matrix.name }}" LICENSE-MIT NOTICE ATTRIBUTION.md
+      - name: Package (Linux)
+        if: runner.os == 'Linux'
+        shell: bash
+        run: |
+          d="pkg/sk-studio"; mkdir -p "$d"
+          cp target/release/soundcraft "$d/sk-studio"
+          cp assets/app-icon/sk-studio/sk-studio-256.png "$d/sk-studio.png"
+          cp LICENSE-MIT NOTICE ATTRIBUTION.md "$d/"
+          cat > "$d/sk-studio.desktop" <<'DESK'
+          [Desktop Entry]
+          Type=Application
+          Name=SK Studio
+          Comment=Make beats and songs
+          Exec=sk-studio
+          Icon=sk-studio
+          Categories=AudioVideo;Audio;Music;
+          DESK
+          sed -i 's/^          //' "$d/sk-studio.desktop"
+          cat > "$d/install.sh" <<'INST'
+          #!/bin/sh
+          # Puts SK Studio in your app menu (for you only; no sudo needed).
+          here="$(cd "$(dirname "$0")" && pwd)"
+          mkdir -p "$HOME/.local/bin" "$HOME/.local/share/applications" "$HOME/.local/share/icons/hicolor/256x256/apps"
+          cp "$here/sk-studio" "$HOME/.local/bin/"
+          cp "$here/sk-studio.png" "$HOME/.local/share/icons/hicolor/256x256/apps/"
+          sed "s#^Exec=.*#Exec=$HOME/.local/bin/sk-studio#" "$here/sk-studio.desktop" > "$HOME/.local/share/applications/sk-studio.desktop"
+          echo "SK Studio is in your app menu."
+          INST
+          sed -i 's/^          //' "$d/install.sh"; chmod +x "$d/install.sh" "$d/sk-studio"
+          tar -C pkg -czf "${{ matrix.name }}" sk-studio
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.name }}
+          path: ${{ matrix.name }}
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+      - name: Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag="studio-${{ github.run_number }}"
+          gh release create "$tag" out/* --latest --target "$GITHUB_SHA" --title "SK Studio (build ${{ github.run_number }})" \
+            --notes "SK Studio for Windows, Mac and Linux. Not signed yet: on Windows choose More info > Run anyway; on a Mac right-click the app > Open the first time. Linux: unpack, then run ./install.sh."
+          # keep the newest three desktop releases
+          gh release list --limit 100 --json tagName --jq '.[].tagName' | grep '^studio-' | sort -t- -k2 -n -r | tail -n +4 |
+            while read -r old; do gh release delete "$old" --yes --cleanup-tag || true; done
