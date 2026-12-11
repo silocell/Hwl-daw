@@ -23,7 +23,7 @@ jobs:
         include:
           - os: windows-latest
             name: SK-Studio-Windows-x64.zip
-          - os: macos-14
+          - os: macos-latest
             name: SK-Studio-Mac.zip
           - os: ubuntu-22.04
             name: SK-Studio-Linux-x64.tar.gz
