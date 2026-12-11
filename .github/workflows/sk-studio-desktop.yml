@@ -126,6 +126,8 @@ jobs:
 
   publish:
     needs: build
+    # goes ahead with whatever was built: GitHub's Mac machines are sometimes too busy to take the job
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -138,6 +140,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           set -euo pipefail
+          ls out/*.zip out/*.tar.gz 2>/dev/null || { echo "nothing was built"; exit 1; }
           tag="studio-${{ github.run_number }}"
           gh release create "$tag" out/* --latest --target "$GITHUB_SHA" --title "SK Studio (build ${{ github.run_number }})" \
             --notes "SK Studio for Windows, Mac and Linux. Not signed yet: on Windows choose More info > Run anyway; on a Mac right-click the app > Open the first time. Linux: unpack, then run ./install.sh."
